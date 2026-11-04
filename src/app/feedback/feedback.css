@@ -1,0 +1,33 @@
+.feedback-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.feedback-card {
+  width: 100%;
+  max-width: 600px;
+  padding: 16px;
+}
+
+.question-block {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 16px;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+mat-slider {
+  flex-grow: 1;
+}
+
+.feedback-badge {
+  font-weight: bold;
+  min-width: 160px;
+  text-align: right;
+  color: #3f51b5;
+}
