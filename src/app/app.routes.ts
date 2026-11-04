@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { HelloWorldComponent } from './hello-world/hello-world.component';
-import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
+import { HelloWorldComponent } from './hello-world/hello-world';
+import { PageNotFoundComponent } from './page-not-found/page-not-found';
 
 export const routes: Routes = [
   { path: 'hello', component: HelloWorldComponent },

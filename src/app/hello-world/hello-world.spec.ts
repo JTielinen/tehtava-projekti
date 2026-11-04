@@ -1,18 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { HelloWorld } from './hello-world';
+import { HelloWorldComponent } from './hello-world.ts';
 
-describe('HelloWorld', () => {
-  let component: HelloWorld;
-  let fixture: ComponentFixture<HelloWorld>;
+describe('HelloWorldComponent', () => {
+  let component: HelloWorldComponent;
+  let fixture: ComponentFixture<HelloWorldComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HelloWorld],
-    }).compileComponents();
+      imports: [HelloWorldComponent]
+    })
+    .compileComponents();
 
-    fixture = TestBed.createComponent(HelloWorld);
+    fixture = TestBed.createComponent(HelloWorldComponent);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {

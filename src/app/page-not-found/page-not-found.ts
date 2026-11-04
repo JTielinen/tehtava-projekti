@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-page-not-found',
-  styleUrl: './page-not-found.css',
+  standalone: true,
+  imports: [],
   templateUrl: './page-not-found.html',
+  styleUrl: './page-not-found.css'
 })
-export class PageNotFound {}
+export class PageNotFoundComponent { }
