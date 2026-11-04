@@ -17,9 +17,9 @@ import { Question } from '../models/question';
 })
 export class FeedbackComponent {
   questions: Question[] = [
-    new Question('Miten mielestäsi Angularin opiskelu on sujunut?'),
-    new Question('Miten hyödyllisenä pidät Angular Material -komponentteja?'),
-    new Question('Miten arvioit omaa ajankäyttöäsi tehtävien parissa?')
+    new Question('Miten menee?'),
+    new Question('Miten hyvin osaat tämän kurssin sisällön?'),
+    new Question('Miten arvioit omaa työtäsi?')
   ];
 
   onSliderChange(question: Question, value: number): void {
