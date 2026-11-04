@@ -1,0 +1,33 @@
+<div class="calculator-container">
+  <mat-card class="calculator-card">
+    <mat-card-header>
+      <mat-card-title>Nelilaskin</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="display-container">
+        <input 
+          type="text" 
+          class="calculator-display" 
+          [value]="displayValue" 
+          readonly 
+          placeholder="0" 
+        />
+      </div>
+
+      <mat-grid-list cols="4" rowHeight="60px" gutterSize="8px">
+        @for (btn of buttons; track btn) {
+          <mat-grid-tile>
+            <button 
+              mat-raised-button 
+              [color]="btn === '=' ? 'accent' : (btn === 'C' ? 'warn' : 'primary')"
+              class="calc-btn" 
+              (click)="onButtonClick(btn)">
+              {{ btn }}
+            </button>
+          </mat-grid-tile>
+        }
+      </mat-grid-list>
+    </mat-card-content>
+  </mat-card>
+</div>
