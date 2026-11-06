@@ -1,0 +1,89 @@
+<div class="registration-container">
+  <mat-card class="registration-card">
+    <mat-card-header>
+      <mat-card-title>Reaktiivinen rekisteröinti</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content class="mt-3">
+      @if (!submitted) {
+        <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Etunimi</mat-label>
+            <input matInput formControlName="firstName" />
+            @if (f['firstName'].invalid && f['firstName'].touched) {
+              <mat-error>Etunimen pitää olla vähintään 2 merkkiä ja sisältää vain kirjaimia.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Sukunimi</mat-label>
+            <input matInput formControlName="lastName" />
+            @if (f['lastName'].invalid && f['lastName'].touched) {
+              <mat-error>Sukunimen pitää olla vähintään 2 merkkiä ja sisältää vain kirjaimia.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Sähköposti</mat-label>
+            <input matInput type="email" formControlName="email" />
+            @if (f['email'].invalid && f['email'].touched) {
+              <mat-error>Syötä oikeanmuotoinen sähköpostiosoite.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Käyttäjätunnus</mat-label>
+            <input matInput formControlName="username" />
+            @if (f['username'].invalid && f['username'].touched) {
+              <mat-error>Käyttäjätunnuksen pitää olla vähintään 6 merkkiä.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Salasana</mat-label>
+            <input matInput type="password" formControlName="password" />
+            @if (f['password'].invalid && f['password'].touched) {
+              <mat-error>Salasanan pitää olla vähintään 10 merkkiä ja sisältää numeroita sekä ison kirjaimen.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Vahvista salasana</mat-label>
+            <input matInput type="password" formControlName="confirmPassword" />
+            @if ((f['confirmPassword'].touched || f['password'].touched) && registrationForm.hasError('passwordMismatch')) {
+              <mat-error>Salasanat eivät täsmää.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Henkilötunnus (HETU)</mat-label>
+            <input matInput formControlName="ssn" placeholder="010101-123A" />
+            @if (f['ssn'].invalid && f['ssn'].touched) {
+              <mat-error>Syötä voimassa oleva suomalainen henkilötunnus (esim. 010101-123A).</mat-error>
+            }
+          </mat-form-field>
+
+          <div class="checkbox-container my-3">
+            <mat-checkbox formControlName="acceptTerms">
+              Hyväksyn käyttöehdot
+            </mat-checkbox>
+          </div>
+
+          <button 
+            mat-raised-button 
+            color="primary" 
+            type="submit" 
+            class="full-width" 
+            [disabled]="registrationForm.invalid">
+            Rekisteröidy
+          </button>
+        </form>
+      } @else {
+        <div class="success-message">
+          <h3>Rekisteröinti onnistui!</h3>
+          <p>Tiedot tallennettu käyttäjälle: {{ f['firstName'].value }} {{ f['lastName'].value }} ({{ f['username'].value }})</p>
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>
