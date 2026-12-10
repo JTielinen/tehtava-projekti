@@ -1,4 +1,4 @@
-<mat-toolbar color="primary" class="main-toolbar">
+﻿<mat-toolbar color="primary" class="main-toolbar">
   <span class="app-title">
     <mat-icon class="me-2">widgets</mat-icon>
     Angular Sovellus
@@ -23,5 +23,18 @@
     <a mat-button routerLink="/disney" routerLinkActive="active-link">
       <mat-icon>castle</mat-icon> Disney
     </a>
+
+    <ng-container *ngIf="userEmail$ | async as email; else loginBtn">
+      <span class="mx-2">{{ email }}</span>
+      <button mat-button (click)="onLogout()">
+        <mat-icon>logout</mat-icon> LOG OUT
+      </button>
+    </ng-container>
+
+    <ng-template #loginBtn>
+      <button mat-button (click)="onLogin()">
+        <mat-icon>login</mat-icon> LOG IN
+      </button>
+    </ng-template>
   </nav>
 </mat-toolbar>
