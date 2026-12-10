@@ -1,0 +1,17 @@
+.search-box {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.panel-content {
+  display: flex;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.char-img {
+  width: 120px;
+  border-radius: 6px;
+}
