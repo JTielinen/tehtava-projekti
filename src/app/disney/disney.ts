@@ -1,11 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+﻿import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
+import { MatSelectModule } from '@angular/material/select';
 import { DisneyService } from '../services/disney';
+import { CharacterFilterPipe } from '../pipes/character-filter.pipe';
 
 @Component({
   selector: 'app-disney',
@@ -16,40 +17,37 @@ import { DisneyService } from '../services/disney';
     MatExpansionModule,
     MatFormFieldModule,
     MatInputModule,
-    MatButtonModule
+    MatSelectModule,
+    CharacterFilterPipe
   ],
   templateUrl: './disney.html',
   styleUrl: './disney.css'
 })
 export class DisneyComponent implements OnInit {
   characters: any[] = [];
-  searchName: string = '';
+  searchText: string = '';
+  selectedCategory: string = '';
+  categories: string[] = ['Princess', 'Prince', 'Mouse', 'Duck', 'Dog', 'Cat', 'Bear'];
 
   constructor(private disneyService: DisneyService) { }
 
   ngOnInit(): void {
-    this.getCharacters();
+    this.loadCharacters();
   }
 
-  getCharacters(): void {
-    this.disneyService.getAllCharacters().subscribe(result => {
-      this.characters = result.data;
-    });
-  }
-
-  search(): void {
-    if (this.searchName.trim() === '') {
-      this.getCharacters();
+  loadCharacters(): void {
+    if (this.selectedCategory === '') {
+      this.disneyService.getAllCharacters().subscribe(result => {
+        this.characters = Array.isArray(result.data) ? result.data : (result.data ? [result.data] : []);
+      });
     } else {
-      this.disneyService.searchCharacters(this.searchName).subscribe(result => {
-        if (Array.isArray(result.data)) {
-          this.characters = result.data;
-        } else if (result.data) {
-          this.characters = [result.data];
-        } else {
-          this.characters = [];
-        }
+      this.disneyService.getCharactersByCategory(this.selectedCategory).subscribe(result => {
+        this.characters = Array.isArray(result.data) ? result.data : (result.data ? [result.data] : []);
       });
     }
+  }
+
+  onCategoryChange(): void {
+    this.loadCharacters();
   }
 }
